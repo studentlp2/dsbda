@@ -1,0 +1,51 @@
+
+//air quality
+
+import numpy as np
+import pandas as pd
+
+air = pd.read_csv("AirQualityUCI.csv")
+heart = pd.read_csv("heartdisease.csv")
+
+print(air.head())
+
+print(heart.head())
+
+print(air.isnull().sum())#data clean
+
+print(heart.isnull().sum())
+
+air=air.fillna(air.mean(numeric_only=True))#data clean
+
+heart = heart.fillna(heart.mean(numeric_only=True))
+
+merged_data=pd.concat([air,heart],axis=1)
+
+print(merged_data.head())
+
+
+
+
+//facebook
+
+import pandas as pd
+
+df=pd.read_csv("dataset_Facebook.csv")
+
+print(df.head())
+
+df.head()
+
+print(df.columns)
+
+subset1=df[['pagetotallikes','type']]#creat subset
+print(subset1.head())
+
+subset2=df[df['pagetotallikes']>100000]
+print(subset2.head())
+
+data1=df[["pagetotallikes","type"]]
+data2=df[["category","postmonth"]]
+merged_data=pd.concat([data1,data2],axis=1)
+
+print(merged_data.head())

@@ -1,0 +1,146 @@
+start-dfs.sh
+
+start-yarn.sh
+
+jps
+
+hive
+
+or
+
+cd/usr/local/hive/bin
+./hive or hive
+
+//creat
+CREATE DATABASE flightdb;
+
+SHOW DATABASES;
+
+CREATE DATABASE flightdb;
+
+USE flightdb;
+
+
+CREATE TABLE flights (
+Year INT,
+Month INT,
+DayofMonth INT,
+DayOfWeek INT,
+DepTime INT,
+CRSDepTime INT,
+ArrTime INT,
+CRSArrTime INT,
+UniqueCarrier STRING,
+FlightNum INT,
+TailNum STRING,
+ActualElapsedTime INT,
+CRSElapsedTime INT,
+AirTime INT,
+ArrDelay INT,
+DepDelay INT,
+Origin STRING,
+Dest STRING,
+Distance INT,
+TaxiIn INT,
+TaxiOut INT,
+Cancelled INT,
+CancellationCode STRING,
+Diverted INT,
+CarrierDelay INT,
+WeatherDelay INT,
+NASDelay INT,
+SecurityDelay INT,
+LateAircraftDelay INT
+)
+ROW FORMAT DELIMITED
+FIELDS TERMINATED BY ','
+STORED AS TEXTFILE
+TBLPROPERTIES ("skip.header.line.count"="1");
+
+//load
+
+LOAD DATA LOCAL INPATH 'copy csv path here'
+INTO TABLE flights;
+
+//display
+SELECT * FROM flights LIMIT 10;
+or 
+SELECT COUNT(*) FROM flights;
+
+
+//alter
+
+ALTER TABLE flights ADD COLUMNS (DelayStatus STRING);
+
+ALTER TABLE flights RENAME TO flight_data;
+
+
+
+
+//index
+//old version
+
+CREATE INDEX flight_index
+ON TABLE flights(FlightNum)
+AS 'COMPACT'
+WITH DEFERRED REBUILD;
+
+ALTER INDEX flight_index ON flights REBUILD;
+
+//new version
+//no Code
+
+
+
+//JOIN
+
+CREATE TABLE airlines (
+FlightNum INT,
+AirlineName STRING
+)
+ROW FORMAT DELIMITED
+FIELDS TERMINATED BY ',';
+
+INSERT INTO airlines VALUES (1451,'IndiGo'),(1452,'AirIndia');
+
+
+
+//join query
+SELECT f.FlightNum, f.Origin, f.Dest, a.AirlineName
+FROM flight_data f
+JOIN airlines a
+ON f.FlightNum = a.FlightNum;
+
+//if it faile last page
+
+
+//filter
+SELECT * FROM flights WHERE FlightNum = 1451;
+
+//drop
+DROP TABLE flights;
+DROP TABLE airlines;
+DROP DATABASE flightdb;
+
+
+//iffail
+
+exit;
+
+nano airlines.csv
+
+1451,IndiGo
+1452,AirIndia
+
+Press CTRL + X
+Press Y
+Press Enter
+
+hive
+
+use  flightdb;
+
+LOAD DATA LOCAL INPATH '/home/hello/airlines.csv'
+INTO TABLE airlines;
+
+SELECT * FROM airlines;

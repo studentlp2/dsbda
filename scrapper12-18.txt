@@ -1,0 +1,30 @@
+import requests
+from bs4 import BeautifulSoup
+import pandas as pd
+
+url = "https://www.flipkart.com/search?q=tv"
+
+headers = {
+    "User-Agent": "Mozilla/5.0"
+}
+response = requests.get(url, headers=headers)
+print(response)
+
+soup=BeautifulSoup(response.text,"lxml")
+
+names = soup.find_all("div")
+ratings=soup.find_all("span")
+comments=soup.find_all("p")
+
+data=[]
+for i in range(10):
+    data.append([
+        names[i].text,
+        ratings[i].text,
+        comments[i].text
+    ])
+
+df=pd.DataFrame(data,columns=['Customer',"Rating","comment"]) 
+
+print(df)
+

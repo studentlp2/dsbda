@@ -1,0 +1,53 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+import numpy as np
+
+air = pd.read_csv("AirQualityUCI.csv")
+heart = pd.read_csv("heartdisease.csv")
+
+print(air.head())
+
+
+print(heart.head())
+
+
+plt.plot(air.index[:50], air.iloc[:50,0])
+plt.title("Line Plot")
+plt.xlabel("Index")
+plt.ylabel("Values")
+
+plt.show()
+
+heart['sex'].value_counts().plot(kind='bar')
+plt.title("bar plot")
+plt.show()
+
+plt.hist(heart['age'])
+plt.title("hhistogram of age")
+plt.show()
+
+sns.scatterplot(x='age', y='chol',data=heart)
+plt.title("Scatter plot")
+plt.show()
+
+sns.boxplot(x=heart['chol'])
+plt.title("box plot")
+plt.show()
+
+
+
+sns.countplot(x='sex',data=heart)
+plt.title("count plot")
+plt.show()
+
+
+
+heart=heart.replace('?',np.nan)
+heart=heart.apply(pd.to_numeric)
+heart=heart.fillna(heart.mean())
+
+corr=heart.corr()
+sns.heatmap(corr)
+plt.title("heatmap")
+plt.show()

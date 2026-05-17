@@ -1,0 +1,56 @@
+import numpy as np
+import pandas as pd
+
+air = pd.read_csv("AirQualityUCI.csv")
+heart = pd.read_csv("heartdisease.csv")
+
+print(air.head())
+
+print(heart.head())
+
+print(air.isnull().sum())#data clean
+
+print(heart.isnull().sum())
+
+air=air.fillna(air.mean(numeric_only=True))#data clean
+heart = heart.fillna(heart.mean(numeric_only=True))
+
+merged_data=pd.concat([air,heart],axis=1)
+print(merged_data.head())
+
+from sklearn.preprocessing import StandardScaler
+
+scalar= StandardScaler()
+
+numeric_cols=heart.select_dtypes(include=np.number)
+scaled_data= scalar.fit_transform(numeric_cols)
+print(scaled_data)#transform dataSS
+
+heart.drop_duplicates(inplace=True)
+print(heart.shape)
+
+print(heart.columns)
+
+heart=heart.replace('?',np.nan)
+heart=heart.apply(pd.to_numeric)
+heart=heart.fillna(heart.mean())
+
+x=heart.drop('num',axis=1)
+y=heart['num']
+
+from sklearn.model_selection import train_test_split
+x_train, x_test, y_train,y_test=train_test_split(
+    x,y,test_size=0.2, random_state=42
+                      )
+
+ from sklearn.linear_model import LogisticRegression
+
+ model=LogisticRegression(max_iter=5000)
+
+ model.fit(x_train,y_train)
+
+ y_pred=model.predict(x_test)
+
+from sklearn.metrics import accuracy_score
+accuracy=accuracy_score(y_test,y_pred)
+print("accuracy:",accuracy)
